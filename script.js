@@ -57,6 +57,16 @@ function clearItems() {
   checkUI();
 }
 
+function filterItems(e) {
+  const filter = e.target.value.toLowerCase();
+  const items = itemList.querySelectorAll("li");
+  items.forEach((item)=> {
+  const text = item.textContent.toLowerCase();
+  item.style.display = text.includes(filter) ? "block": "none"
+  }
+  )
+}
+
 function checkUI() {
   const items = itemList.querySelectorAll("li");
   if (items.length === 0) {
@@ -72,5 +82,6 @@ function checkUI() {
 itemForm.addEventListener("submit", addItem);
 itemList.addEventListener("click", removeItem);
 clearButton.addEventListener("click", clearItems);
+filterItem.addEventListener("input", filterItems);
 
 checkUI();
